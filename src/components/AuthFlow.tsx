@@ -23,10 +23,18 @@ interface AuthFlowProps {
 }
 
 export function BrandLogo({ size = 44 }: { size?: number }) {
+  const pad = Math.round(size * 0.2);
+  const gap = Math.max(3, Math.round(size * 0.1));
   return (
     <div
       className="brand-mark-modern"
-      style={{ width: size, height: size }}
+      style={{
+        width: size,
+        height: size,
+        padding: pad,
+        gap,
+        borderRadius: Math.round(size * 0.26),
+      }}
       aria-hidden="true"
     >
       <span />

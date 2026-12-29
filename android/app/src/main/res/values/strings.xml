@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Timetable Studio</string>
+    <string name="title_activity_main">Timetable Studio</string>
+    <string name="package_name">com.timetablestudio.app</string>
+    <string name="custom_url_scheme">com.timetablestudio.app</string>
+</resources>

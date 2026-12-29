@@ -10,6 +10,7 @@ import type {
   TimetableEntry,
   TimetableState,
 } from '../types';
+import { saveAndShareCsv } from '../lib/native';
 
 export const DAYS_OF_WEEK = [
   'Monday',
@@ -417,12 +418,12 @@ export function createEmptyState(): TimetableState {
   };
 }
 
-export function exportTimetableToCsv(
+export async function exportTimetableToCsv(
   state: TimetableState,
   entries: TimetableEntry[],
   mode: 'class' | 'staff',
   filterId?: string,
-): void {
+): Promise<void> {
   const { config, classes, staff } = state;
   const schedule = buildDailySchedule(config);
   const rows: string[][] = [];
@@ -487,16 +488,8 @@ export function exportTimetableToCsv(
   }
 
   const csvContent = rows.map((r) => r.map(escapeCsv).join(',')).join('\r\n');
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
   const safeName = (config.schoolName || 'timetable').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  link.download = `${safeName}-${mode}-timetable.csv`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  await saveAndShareCsv(`${safeName}-${mode}-timetable.csv`, csvContent);
 }
 
 export function hexToSoftBg(hex: string): string {

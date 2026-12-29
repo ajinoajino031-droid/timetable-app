@@ -15,6 +15,9 @@ interface TimetableViewProps {
   onRegenerate: () => void;
   onAutoBalanceAndRegenerate: () => void;
   onOpenCustomize: () => void;
+  onSaveToCloud?: () => Promise<void>;
+  saving?: boolean;
+  isSaved?: boolean;
 }
 
 export function TimetableView({
@@ -23,6 +26,9 @@ export function TimetableView({
   onRegenerate,
   onAutoBalanceAndRegenerate,
   onOpenCustomize,
+  onSaveToCloud,
+  saving = false,
+  isSaved = false,
 }: TimetableViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('class');
   const [selectedClassId, setSelectedClassId] = useState<string>('all');
@@ -61,21 +67,18 @@ export function TimetableView({
   const handlePrint = () => window.print();
 
   const handleExportCsv = () => {
-    if (viewMode === 'staff') {
-      exportTimetableToCsv(
-        state,
-        result.entries,
-        'staff',
-        selectedStaffId === 'all' ? undefined : selectedStaffId,
-      );
-    } else {
-      exportTimetableToCsv(
-        state,
-        result.entries,
-        'class',
-        selectedClassId === 'all' ? undefined : selectedClassId,
-      );
-    }
+    void exportTimetableToCsv(
+      state,
+      result.entries,
+      viewMode === 'staff' ? 'staff' : 'class',
+      viewMode === 'staff'
+        ? selectedStaffId === 'all'
+          ? undefined
+          : selectedStaffId
+        : selectedClassId === 'all'
+          ? undefined
+          : selectedClassId,
+    );
   };
 
   return (
@@ -284,13 +287,23 @@ export function TimetableView({
             </select>
           )}
 
+          {onSaveToCloud && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => void onSaveToCloud()}
+              disabled={saving}
+            >
+              {saving ? 'Saving...' : isSaved ? 'Update Saved' : 'Save to Cloud'}
+            </button>
+          )}
           <button type="button" className="btn btn-secondary" onClick={onRegenerate}>
             ↻ Shuffle / Regenerate
           </button>
           <button type="button" className="btn btn-secondary" onClick={handleExportCsv}>
-            Export CSV
+            Export / Share CSV
           </button>
-          <button type="button" className="btn btn-primary" onClick={handlePrint}>
+          <button type="button" className="btn btn-secondary" onClick={handlePrint}>
             Print / PDF
           </button>
         </div>

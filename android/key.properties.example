@@ -1,0 +1,7 @@
+# Copy this file to android/key.properties (GITIGNORED — NEVER commit it!)
+# Generate your release keystore with:
+#   keytool -genkey -v -keystore timetable-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias timetable-studio
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=timetable-studio
+storeFile=timetable-release.jks
